@@ -1,0 +1,13 @@
+# Credenciales: nunca a GitHub
+*.env
+!credenciales.example.env
+credenciales.env
+
+# Caché local de la herramienta
+.cache/
+*.cache
+*.meta
+
+# Python
+__pycache__/
+*.pyc

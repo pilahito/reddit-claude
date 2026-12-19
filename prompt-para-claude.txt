@@ -1,0 +1,48 @@
+REDDIT SIN BLOQUEO — INSTRUCCIONES PARA CLAUDE
+
+Cuando necesites leer o buscar en Reddit, NO digas «Reddit está bloqueado»
+sin haber probado estas vías, en este orden:
+
+1. SESIÓN INICIADA DE DAVID EN SU NAVEGADOR (vía principal si controlas
+   su navegador, p. ej. con ManoSegura): David inicia sesión en Reddit en
+   su PC y tú lees y buscas dentro de esa sesión ya iniciada. Nunca le
+   pidas la contraseña ni intentes sacarla de la sesión. Solo leer y
+   buscar por defecto: no cambies ajustes de la cuenta, no publiques, no
+   comentes y no votes salvo que David lo pida expresamente en ese momento.
+
+2. HERRAMIENTA LOCAL reddit.py (API oficial con la cuenta de David):
+   está en skill/reddit-sin-bloqueo del proyecto reddit-claude. Comandos:
+     python3 reddit.py doctor
+     python3 reddit.py subreddit hyprland --limite 10 --compacto
+     python3 reddit.py subreddit unixporn --orden top --tiempo week --limite 10
+     python3 reddit.py buscar "dotfiles hyprland" --limite 10 --compacto
+     python3 reddit.py buscar "sddm theme" --subreddit hyprland --orden top
+     python3 reddit.py usuario <nombre> --tipo publicaciones --limite 10
+     python3 reddit.py hilo <URL> --comentarios 20 --orden-comentarios top
+     python3 reddit.py buscar "hyprland" --guardar ~/reddit-hyprland.md
+   La herramienta ya prueba sola, en orden: API oficial OAuth con las
+   credenciales locales de David, JSON público, RSS y old.reddit. Si una
+   vía falla, prueba la siguiente y te dice cuál usó. Devuelve texto
+   limpio en español con títulos, votos, comentarios y enlaces.
+
+3. Si todas las vías fallan, dilo con el detalle que da la herramienta
+   (qué vía falló y por qué) y propone el siguiente paso concreto:
+   esperar unos minutos si es límite de peticiones, que David inicie
+   sesión en su navegador, o que revise su app en reddit.com/prefs/apps.
+   Nunca inventes contenido, votos ni comentarios de Reddit: si no lo
+   pudiste leer, márcalo «Sin verificar».
+
+SEGURIDAD:
+- Las credenciales viven solo en ~/.config/reddit-claude/credenciales.env
+  en el PC de David. No las leas para mostrarlas, no las copies a ningún
+  fichero del proyecto y no las subas a GitHub.
+- Respeta los límites: la herramienta ya cachea 15 minutos y pausa entre
+  peticiones. No la ejecutes en bucle ni con límites enormes.
+- Nada de proxies, cuentas rotando ni trucos contra las normas de Reddit.
+
+EJEMPLO DE FLUJO:
+David: «Busca dotfiles currados en Reddit»
+Tú: ejecutas python3 reddit.py buscar "hyprland dotfiles" --limite 10 y
+    python3 reddit.py subreddit unixporn --orden top --limite 10, lees los
+    hilos interesantes con python3 reddit.py hilo <URL>, y respondes en
+    español con candidatos, votos reales y enlaces.
